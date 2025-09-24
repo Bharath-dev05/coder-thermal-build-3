@@ -1,0 +1,13 @@
+{
+  "pythonPath": "./thermal_env/Scripts/python.exe",
+  "venvPath": ".",
+  "venv": "thermal_env",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": true,
+  "reportMissingModuleSource": true,
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*"
+  ]
+}

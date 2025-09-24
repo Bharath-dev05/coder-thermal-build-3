@@ -1,0 +1,42 @@
+# Optimized configuration for Thermal Image Super-Resolution
+# Tuned specifically for thermal imaging characteristics like low contrast and noise patterns
+
+# Data Configuration
+data:
+  data_dir: "data/dataset"  # Root directory of dataset
+  scale: 4                  # Super-resolution scale factor (supports 2, 4, 8)
+  patch_size: 192           # Larger patch size to capture thermal patterns
+  batch_size: 8             # Reduced batch size due to larger patches
+  num_workers: 4            # Number of data loader workers
+
+# Model Configuration
+model:
+  num_feat: 64              # Number of features in RRDB blocks
+  num_block: 16             # Reduced blocks for faster training
+  scale: ${data.scale}      # Scale factor (inherited from data)
+
+# Training Configuration
+train:
+  num_epochs: 800           # Slightly reduced epochs
+  lr_g: 5e-5                # Lower learning rate for stability
+  lr_d: 5e-5                # Lower learning rate for stability
+  beta1: 0.9                # Beta1 for Adam optimizer
+  beta2: 0.999              # Beta2 for Adam optimizer
+  lr_milestones: [400, 600] # Epochs to decay learning rate
+  lr_gamma: 0.5             # Learning rate decay factor
+  log_interval: 5           # More frequent logging
+  save_interval: 25         # More frequent checkpoint saves
+
+# Loss Configuration
+loss:
+  pixel_weight: 0.8         # Slightly reduced pixel loss
+  perceptual_weight: 1.2     # Increased perceptual loss for better texture
+  ssim_weight: 0.8           # Increased SSIM for structural similarity
+  lpips_weight: 0.15         # Increased LPIPS for perceptual quality
+  adversarial_weight: 0.008   # Slightly increased adversarial loss
+  gan_type: "lsgan"          # Use LSGAN for more stable training
+
+# Output Configuration
+output:
+  output_dir: "outputs/thermal_optimized"  # Directory for outputs
+  resume: null                             # Path to checkpoint to resume from
